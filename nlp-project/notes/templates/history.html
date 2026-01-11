@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Your History | VID2NOTE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body{
+      font-family: Inter, sans-serif;
+      background:#f1f5f9;
+      padding:40px;
+    }
+    .wrap{
+      max-width:900px;
+      margin:auto;
+    }
+    h1{
+      margin-bottom:30px;
+    }
+    .card{
+      background:white;
+      padding:24px;
+      border-radius:18px;
+      margin-bottom:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+    .meta{
+      font-size:.85rem;
+      opacity:.6;
+      margin-bottom:10px;
+    }
+    a.back{
+      display:inline-block;
+      margin-top:30px;
+      text-decoration:none;
+      font-weight:700;
+      color:#2563eb;
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+  <h1>📜 Your Generated Notes</h1>
+
+  {% if notes %}
+    {% for note in notes %}
+      <div class="card">
+        <div class="meta">
+          {{ note.created_at|date:"d M Y, H:i" }}
+        </div>
+        <h3>{{ note.video_title }}</h3>
+        <p style="opacity:.8">
+          {{ note.gen_notes|truncatewords:40 }}
+        </p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p>No history yet.</p>
+  {% endif %}
+
+  <a href="{% url 'home' %}" class="back">← Back to Home</a>
+</div>
+</body>
+</html>
